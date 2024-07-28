@@ -1,5 +1,5 @@
 import type { EnvVars } from "./types";
-import { app } from "./lib/server";
+import { app } from "./server";
 import registerPlugins from "./plugins";
 import registerRoutes from "./routes";
 
