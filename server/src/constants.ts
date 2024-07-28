@@ -14,6 +14,6 @@ export const envSchema = {
   },
 };
 
-export const AVERAGE_WALKING_SPEED_KMPH = 5; // Average walking speed in km/h
+export const AVERAGE_WALKING_SPEED_KMPH = 5;
 export const MAX_WAYPOINTS = 25; // Maximum waypoints to stay within API limits (25 + 1 origin + 1 destination)
-export const EARTH_RADIUS_KM = 6371; // Radius of the Earth in kilometers
+export const EARTH_RADIUS_KM = 6371;
