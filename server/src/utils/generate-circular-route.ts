@@ -1,18 +1,22 @@
+import { TravelMode } from "@googlemaps/google-maps-services-js";
 import gmClient from "../lib/google-maps-client";
 
-import type { Location } from "../types";
+import type { EnvVars, Location } from "../types";
+import { app } from "../server";
 
 export const generateCircularRoute = async (
   startLocation: Location,
-  waypoints: Location[],
-  gmKey: string
+  waypoints: Location[]
 ) => {
+  const { GOOGLE_MAPS_API_KEY } = app.getEnvs<EnvVars>();
+
   const directionsResponse = await gmClient.directions({
     params: {
       origin: `${startLocation.lat},${startLocation.lng}`,
       destination: `${startLocation.lat},${startLocation.lng}`,
       waypoints,
-      key: gmKey,
+      mode: TravelMode.walking,
+      key: GOOGLE_MAPS_API_KEY,
     },
   });
 

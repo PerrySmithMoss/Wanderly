@@ -1,17 +1,23 @@
+import { EARTH_RADIUS_KM, MAX_WAYPOINTS } from "../constants";
 import type { Location } from "../types";
 
-export const generateWaypoints = (startLocation: Location, radius: number) => {
+export const generateWaypoints = (
+  startLocation: Location,
+  targetDistance: number
+) => {
   const waypoints = [];
-  const numPoints = 8; // Number of waypoints to create a circular route
+  const angleIncrement = (2 * Math.PI) / MAX_WAYPOINTS;
+  const radius = targetDistance / Math.PI;
 
-  for (let i = 0; i < numPoints; i++) {
-    // Generate a random angle and distance for each waypoint
-    const angle = Math.random() * 2 * Math.PI;
-    const randomRadius = radius * (0.5 + Math.random() * 0.5); // Random radius between 50% and 100% of the original radius
-    const latOffset = (randomRadius * Math.cos(angle)) / 111.32; // Convert km to latitude
+  for (let i = 0; i < MAX_WAYPOINTS; i++) {
+    const angle = i * angleIncrement;
+    const latOffset =
+      (radius * Math.cos(angle)) / (EARTH_RADIUS_KM * (Math.PI / 180));
     const lngOffset =
-      (randomRadius * Math.sin(angle)) /
-      (111.32 * Math.cos(startLocation.lat * (Math.PI / 180))); // Convert km to longitude
+      (radius * Math.sin(angle)) /
+      (EARTH_RADIUS_KM *
+        Math.cos((startLocation.lat * Math.PI) / 180) *
+        (Math.PI / 180));
 
     waypoints.push({
       lat: startLocation.lat + latOffset,
