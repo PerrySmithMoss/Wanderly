@@ -23,9 +23,12 @@ export default async function (app: FastifyInstance) {
         // it's generating too many waypoints
         // const waypointRoads = await snapToRoads(waypoints);
 
-        const route = await generateCircularRoute(startLocation, waypoints);
+        const { route, totalDuration } = await generateCircularRoute(
+          startLocation,
+          waypoints
+        );
 
-        response.send({ route });
+        response.send({ data: { route, totalDuration } });
       } catch (error) {
         console.error(error);
         response

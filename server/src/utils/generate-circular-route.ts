@@ -25,12 +25,15 @@ export const generateCircularRoute = async (
     throw new Error("Error fetching directions from Google Maps API");
   }
 
-  const route = directionsResponse.data.routes[0].legs[0].steps.map(
-    (step: { start_location: Location }) => ({
-      lat: step.start_location.lat,
-      lng: step.start_location.lng,
-    })
+  const steps = directionsResponse.data.routes[0].legs[0].steps;
+  const route = steps.map((step: { start_location: Location }) => ({
+    lat: step.start_location.lat,
+    lng: step.start_location.lng,
+  }));
+  const totalDuration = steps.reduce(
+    (acc, step) => acc + step.duration.value / 60, // convert to minutes
+    0
   );
 
-  return route;
+  return { route, totalDuration };
 };
