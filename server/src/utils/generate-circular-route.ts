@@ -26,14 +26,11 @@ export const generateCircularRoute = async (
   }
 
   const steps = directionsResponse.data.routes[0].legs[0].steps;
-  const route = steps.map((step: { start_location: Location }) => ({
+  const route = steps.map((step) => ({
     lat: step.start_location.lat,
     lng: step.start_location.lng,
+    duration: step.duration.value,
   }));
-  const totalDuration = steps.reduce(
-    (acc, step) => acc + step.duration.value / 60, // convert to minutes
-    0
-  );
 
-  return { route, totalDuration };
+  return route;
 };
