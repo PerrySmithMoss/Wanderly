@@ -12,34 +12,31 @@ export default async function (app: FastifyInstance) {
       }>,
       response
     ) => {
-      // duration passed in minutes
-      const { duration, startLocation } = request.body;
-      const targetDistance = (duration / 60) * AVERAGE_WALKING_SPEED_KMPH;
-
-      // Generate initial waypoints
-      let waypoints = generateWaypoints(startLocation, targetDistance);
-
       try {
-        // Adjust waypoints to match the desired duration more accurately
-        waypoints = await adjustWaypoints(
-          waypoints,
-          startLocation,
-          duration * 60
-        ); // duration in seconds
+        // duration passed in minutes
+        const { duration, startLocation } = request.body;
+        const targetDistance = (duration / 60) * AVERAGE_WALKING_SPEED_KMPH;
 
-        // Generate the route based on adjusted waypoints
+        // Generate initial waypoints (fewer but more optimized)
+        const waypoints = generateWaypoints(startLocation, targetDistance);
+
+        // Generate the route based on waypoints
         const route = await generateCircularRoute(startLocation, waypoints);
-        const totalDuration = route.reduce(
-          (acc, step) => acc + step.duration / 60,
-          0
-        );
 
-        response.send({ route, totalDuration });
+        // Calculate total duration
+        const totalDuration =
+          route.reduce((acc, point) => acc + (point.duration || 0), 0) / 60; // Convert to minutes
+
+        response.send({
+          route,
+          totalDuration,
+          waypoints, // Useful for debugging
+        });
       } catch (error) {
-        console.error(error);
+        console.error("Route generation error:", error);
         response
           .status(500)
-          .send("An error occurred while generating the route.");
+          .send({ error: "An error occurred while generating the route." });
       }
     }
   );

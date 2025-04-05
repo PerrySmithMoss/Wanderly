@@ -8,3 +8,7 @@ export interface Location {
   lat: number;
   lng: number;
 }
+
+export interface Route extends Location {
+  duration: number;
+}
