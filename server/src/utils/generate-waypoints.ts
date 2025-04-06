@@ -6,16 +6,16 @@ export const generateWaypoints = (
   targetDistance: number
 ) => {
   const waypoints = [];
-  const numberOfPoints = Math.min(MAX_WAYPOINTS, 5); // Fewer points for better routing
+  const numberOfPoints = Math.min(MAX_WAYPOINTS, 5);
   const angleIncrement = (2 * Math.PI) / numberOfPoints;
-  const radius = targetDistance / (2 * Math.PI); // Adjusted for realistic walking
+  const radius = targetDistance / (2 * Math.PI);
 
-  // Add some randomness to make the route more interesting
+  // add some randomness
   const randomStartAngle = Math.random() * 2 * Math.PI;
 
   for (let i = 0; i < numberOfPoints; i++) {
     const angle = randomStartAngle + i * angleIncrement;
-    // Add some random variation to the radius
+    // add some random variation to the radius
     const adjustedRadius = radius * (0.7 + Math.random() * 0.6);
 
     const latOffset =

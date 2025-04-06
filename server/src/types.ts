@@ -11,4 +11,5 @@ export interface Location {
 
 export interface Route extends Location {
   duration: number;
+  distance: number;
 }
